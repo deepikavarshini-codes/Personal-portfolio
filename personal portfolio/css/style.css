@@ -1,0 +1,236 @@
+
+* {
+    box-sizing: border-box;
+}
+:root{
+    --primary-color: #3498db;
+    --bg-color: #f5f5f5;
+    --text-color: #333;
+    --card-color:rgb(240, 248, 250);
+    --border-radius:12px;
+    --nav-color:#444;
+    --color-scheme: light;
+}
+
+body{
+    background-color:var(--bg-color);
+    color:var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+h1{
+    color:var(--primary-color);
+    font-size:36px;
+    text-align:center;
+}
+h2{
+    color:var(--primary-color);
+    font-size:26px;
+}
+li,p{
+    font-size:16px;
+    line-height:1.5em;
+}
+#index {
+    text-align: center;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+nav a {
+    text-decoration: none;
+    color: var(--nav-color);
+    font-weight: bold;
+    padding: 10px;
+    transition: color 0.3s ease;
+}
+nav a:link{
+    color: var(--nav-color);
+}
+nav a:visited{
+    color:var(--nav-color);
+}
+nav a:hover{
+    color:var(--primary-color);
+}
+nav a:active{
+    color:blueviolet;
+}
+.main{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin:20px;
+}
+@media (max-width: 600px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+}
+.main section{
+    background-color:var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.main section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+.about {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px;
+}
+@media (max-width: 600px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+}
+.about section {
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.para p{
+    text-indent:50px;
+    text-align:justify;
+}
+
+.about section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px;
+}
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        margin: 12px;
+    }
+}
+.projects-grid dl {
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.projects-grid dl:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+.contact {
+    width:100%;
+    max-width: 600px;
+    margin:30px auto;
+    padding: 20px;
+    box-sizing:border-box;
+}
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin:10px;
+}
+.contact button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact button:hover {
+    background-color: #217dbb;
+}
+
+.head{
+    margin:10px;
+    padding:10px;
+    text-align:center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color:var(--primary-color);
+}
+.tit{
+    font-family: 'Times New Roman', Times, serif;
+    font-size:120%;
+}
+@media (max-width: 600px) {
+    .contact {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    
+}
+
+/* Dark mode: follows the device/browser appearance setting */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #64b5f6;
+        --bg-color: #121820;
+        --text-color: #e8edf2;
+        --card-color: #1f2a36;
+        --nav-color: #d7e0ea;
+        color-scheme: dark;
+    }
+
+    .main section,
+    .about section,
+    .projects-grid dl {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .main section:hover,
+    .about section:hover,
+    .projects-grid dl:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+    }
+
+    .contact input,
+    .contact textarea {
+        background-color: #263442;
+        color: var(--text-color);
+        border-color: #526273;
+    }
+
+    .contact input::placeholder,
+    .contact textarea::placeholder {
+        color: #b7c4d1;
+    }
+}
